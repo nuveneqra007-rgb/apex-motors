@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX MOTORS — Vehículos de Alta Gama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon"
+    href="https://png.pngtree.com/png-clipart/20190705/original/pngtree-vector-car-icon-png-image_4295797.jpg"
+    type="image.jpg">
+
+
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header" id="header">
+    <a href="#" class="logo" aria-label="Apex Motors">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 17H21L18 9H6L3 17Z" fill="#000" stroke="#000" stroke-width="0" />
+          <path d="M3 17H21L18 9H6L3 17Z" fill="black" />
+          <circle cx="7.5" cy="17.5" r="2" fill="black" />
+          <circle cx="16.5" cy="17.5" r="2" fill="black" />
+          <path d="M6 9L8 5H16L18 9" fill="black" />
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">APEX</div>
+        <div class="logo-tagline">Motors</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#vehiculos">Vehículos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#testimonios">Clientes</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="tel:+18096314386" class="btn btn-contact" aria-label="Contacto Directo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        Contacto Directo
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú móvil">
+    <a href="#vehiculos" class="mobile-link">Vehículos</a>
+    <a href="#nosotros" class="mobile-link">Nosotros</a>
+    <a href="#testimonios" class="mobile-link">Clientes</a>
+    <a href="#ubicacion" class="mobile-link">Ubicación</a>
+    <a href="tel:+18001234567" class="btn btn-primary">Llamar Ahora</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="inicio" aria-label="Inicio">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="label">Santo Domingo, RD — Est. 2009</span>
+      </div>
+
+      <h1 class="display-xl hero-title">
+        <span class="hero-title-line"><span>Maneja</span></span>
+        <span class="hero-title-line"><span class="outline">Tu Mejor</span></span>
+        <span class="hero-title-line"><span>Versión</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Vehículos de alta gama seleccionados para quienes exigen más. Financiamiento en 24 horas, garantía extendida y
+        atención premium.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#vehiculos" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          Ver Catálogo
+        </a>
+        <a href="#ubicacion" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Visítanos
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">12<span>K+</span></div>
+          <div class="hero-stat-label">Clientes Satisfechos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">320<span>+</span></div>
+          <div class="hero-stat-label">Unidades en Stock</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">15<span></span></div>
+          <div class="hero-stat-label">Años de Experiencia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-car-wrap">
+        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80&auto=format"
+          alt="Vehículo de alta gama" loading="eager" />
+        <div class="hero-car-glow"></div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+        </div>
+        <div>
+          <div class="hero-badge-val">0%</div>
+          <div class="hero-badge-desc">Interés — 6 meses</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE
+  ============================================================ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- items duplicated for seamless loop -->
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>BMW
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Mercedes-Benz
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Audi
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Porsche
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Lexus
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Land Rover
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Volvo
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Genesis
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Toyota
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Honda
+      </div>
+      <!-- duplicate -->
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>BMW
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Mercedes-Benz
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Audi
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Porsche
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Lexus
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Land Rover
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Volvo
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Genesis
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Toyota
+      </div>
+      <div class="marquee-item">
+        <div class="marquee-dot"></div>Honda
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VEHICLES BENTO GRID
+  ============================================================ -->
+  <section class="vehicles" id="vehiculos" aria-labelledby="vehicles-heading">
+    <div class="section-header">
+      <div class="section-title-group reveal">
+        <span class="label">Catálogo 2025</span>
+        <h2 class="display-lg" id="vehicles-heading">Unidades<br>Disponibles</h2>
+      </div>
+      <a href="#contacto" class="btn btn-ghost reveal reveal-delay-2">
+        Ver Todos los Vehículos
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Card 1 — Featured -->
+      <article class="car-card reveal">
+        <div class="car-card-img">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80&auto=format"
+            alt="BMW M4 Competition 2025" loading="lazy" />
+          <div class="car-card-overlay"></div>
+          <span class="car-card-badge">Nuevo</span>
+        </div>
+        <div class="car-card-info">
+          <div class="car-card-brand">BMW</div>
+          <div class="car-card-name">M4 Competition</div>
+          <div class="car-card-specs">
+            <div class="spec-item">
+              <svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span class="spec-val">503 HP</span>
+            </div>
+            <div class="spec-item">
+              <svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="spec-val">0–100: 3.9s</span>
+            </div>
+            <div class="spec-item">
+              <svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              <span class="spec-val">Automático 8V</span>
+            </div>
+          </div>
+          <div class="car-card-footer">
+            <div>
+              <div class="car-price-label">Precio</div>
+              <div class="car-price">US$118,500</div>
+            </div>
+            <button class="car-btn" aria-label="Ver detalle BMW M4">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="car-card reveal reveal-delay-1">
+        <div class="car-card-img">
+          <img
+            src="https://hips.hearstapps.com/es.h-cdn.co/cades/contenidos/14502/15c1141_01.jpg?crop=1xw:1.0xh;center,top&resize=640:*"
+            alt="Mercedes GLE 2025" loading="lazy" />
+          <div class="car-card-overlay"></div>
+          <span class="car-card-badge">Destacado</span>
+        </div>
+        <div class="car-card-info">
+          <div class="car-card-brand">Mercedes-Benz</div>
+          <div class="car-card-name">GLE 450 AMG</div>
+          <div class="car-card-specs">
+            <div class="spec-item"><svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg><span class="spec-val">367 HP</span></div>
+            <div class="spec-item"><svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg><span class="spec-val">0–100: 5.7s</span></div>
+          </div>
+          <div class="car-card-footer">
+            <div>
+              <div class="car-price-label">Precio</div>
+              <div class="car-price">US$95,800</div>
+            </div>
+            <button class="car-btn" aria-label="Ver detalle Mercedes GLE"><svg width="14" height="14"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="car-card reveal reveal-delay-2">
+        <div class="car-card-img">
+          <img src="https://cdn.max.auto/t_3x2/t_hres/110638/WA1FVBF15TD020601/6987439ea045662443c01267.jpg"
+            alt="Audi Q8 2024" loading="lazy" />
+          <div class="car-card-overlay"></div>
+          <span class="car-card-badge">Usado Premium</span>
+        </div>
+        <div class="car-card-info">
+          <div class="car-card-brand">Audi</div>
+          <div class="car-card-name">Q8 Prestige</div>
+          <div class="car-card-specs">
+            <div class="spec-item"><svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg><span class="spec-val">335 HP</span></div>
+          </div>
+          <div class="car-card-footer">
+            <div>
+              <div class="car-price-label">Precio</div>
+              <div class="car-price">US$82,000</div>
+            </div>
+            <button class="car-btn" aria-label="Ver detalle Audi Q8"><svg width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="car-card reveal reveal-delay-3">
+        <div class="car-card-img">
+          <img
+            src="https://lacddam.lexusasia.com/lexus-v3-blueprint/models/suv/rx/rx-500h-fsport-performance/my23/gallery/unused/gallery-ext-03-d.jpg"
+            alt="Lexus RX 500h 2025" loading="lazy" />
+          <div class="car-card-overlay"></div>
+          <span class="car-card-badge">Híbrido</span>
+        </div>
+        <div class="car-card-info">
+          <div class="car-card-brand">Lexus</div>
+          <div class="car-card-name">RX 500h F Sport</div>
+          <div class="car-card-specs">
+            <div class="spec-item"><svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg><span class="spec-val">366 HP</span></div>
+          </div>
+          <div class="car-card-footer">
+            <div>
+              <div class="car-price-label">Precio</div>
+              <div class="car-price">US$76,400</div>
+            </div>
+            <button class="car-btn" aria-label="Ver detalle Lexus RX"><svg width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="car-card reveal reveal-delay-4">
+        <div class="car-card-img">
+          <img
+            src="https://res.cloudinary.com/unix-center/image/upload/c_limit,dpr_3.0,f_auto,fl_progressive,g_center,h_580,q_75,w_906/lgmrqoqbrtrxovayjjqa.jpg"
+            alt="Porsche Macan S 2024" loading="lazy" />
+          <div class="car-card-overlay"></div>
+          <span class="car-card-badge">Sport</span>
+        </div>
+        <div class="car-card-info">
+          <div class="car-card-brand">Porsche</div>
+          <div class="car-card-name">Macan S</div>
+          <div class="car-card-specs">
+            <div class="spec-item"><svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg><span class="spec-val">261 HP</span></div>
+          </div>
+          <div class="car-card-footer">
+            <div>
+              <div class="car-price-label">Precio</div>
+              <div class="car-price">US$67,200</div>
+            </div>
+            <button class="car-btn" aria-label="Ver detalle Porsche Macan"><svg width="14" height="14"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES
+  ============================================================ -->
+  <section class="features" id="nosotros" aria-labelledby="features-heading">
+    <div class="section-header">
+      <div class="section-title-group reveal">
+        <span class="label">¿Por qué Apex?</span>
+        <h2 class="display-lg" id="features-heading">El Estándar<br>Premium</h2>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <div class="feature-title">Garantía Extendida</div>
+        <p class="body-sm">Hasta 5 años de cobertura total en todos nuestros vehículos certificados, con atención
+          inmediata en toda la isla.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+            <line x1="1" y1="10" x2="23" y2="10" />
+          </svg>
+        </div>
+        <div class="feature-title">Financiamiento Express</div>
+        <p class="body-sm">Aprobación de crédito en menos de 24 horas. Trabajamos con los principales bancos del país
+          para encontrar el mejor plan para ti.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div class="feature-title">Prueba de Manejo 48h</div>
+        <p class="body-sm">Llévate el vehículo por 48 horas antes de decidir. Queremos que tomes la mejor decisión con
+          total confianza.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div class="feature-title">Asesoría Personalizada</div>
+        <p class="body-sm">Nuestros especialistas te guían desde la selección hasta la entrega. Un asesor dedicado para
+          cada cliente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section class="testimonials" id="testimonios" aria-labelledby="testimonials-heading">
+    <div class="section-header">
+      <div class="section-title-group reveal">
+        <span class="label">Testimonios</span>
+        <h2 class="display-lg" id="testimonials-heading">Lo Que Dicen<br>Nuestros Clientes</h2>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"El proceso fue increíblemente fluido. En menos de 3 días tenía mi BMW M4 con toda
+          la documentación lista. El servicio post-venta es excepcional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CR</div>
+          <div>
+            <div class="author-name">Carlos Rodríguez</div>
+            <div class="author-loc">Santo Domingo Este</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"La prueba de manejo de 48 horas fue determinante. Me dio la seguridad que
+          necesitaba para tomar la decisión. APEX tiene un nivel diferente."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MP</div>
+          <div>
+            <div class="author-name">María Peralta</div>
+            <div class="author-loc">Santiago de los Caballeros</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Compré mi tercer vehículo con ellos. La consistencia en la calidad y atención es lo
+          que me hace volver. No cambiaría a APEX por ninguna otra concesionaria."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">Jorge Marte</div>
+            <div class="author-loc">La Romana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRUST / MAP
+  ============================================================ -->
+  <section class="trust" id="ubicacion" aria-labelledby="trust-heading">
+    <div class="trust-grid">
+      <div class="trust-info">
+        <div class="reveal">
+          <span class="label">Visítanos</span>
+          <h2 class="display-md" id="trust-heading" style="margin-top:10px;">Estamos donde<br>Tú Estás</h2>
+        </div>
+        <div class="trust-items">
+          <div class="trust-item reveal reveal-delay-1">
+            <div class="trust-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-item-title">Dirección</div>
+              <p class="body-sm">Av. Winston Churchill #450, Torre Apex, Piso 1, Santo Domingo, D.N.</p>
+            </div>
+          </div>
+          <div class="trust-item reveal reveal-delay-2">
+            <div class="trust-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-item-title">Horario de Atención</div>
+              <p class="body-sm">Lunes a Viernes: 8:00 AM – 7:00 PM<br>Sábados: 9:00 AM – 5:00 PM</p>
+            </div>
+          </div>
+          <div class="trust-item reveal reveal-delay-3">
+            <div class="trust-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-item-title">Teléfono & WhatsApp</div>
+              <p class="body-sm">+1 (809) 631-4386<br>Respuesta inmediata en horario de atención</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-map-wrap reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.1695527617455!2d-69.94201372491028!3d18.473183682575268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89f5e8e88f5b%3A0x5c5e9f3a5e8e0c4!2sAv.%20Winston%20Churchill%2C%20Santo%20Domingo!5e0!3m2!1ses!2sdo!4v1690000000000!5m2!1ses!2sdo"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación APEX Motors Santo Domingo"></iframe>
+        <div class="map-pin-overlay">
+          <div class="map-pin-dot"></div>
+          <div>
+            <div class="map-pin-text">APEX Motors</div>
+            <div class="map-pin-sub">Av. Winston Churchill, SD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <div class="cta-banner" id="contacto">
+    <div class="cta-inner reveal">
+      <span class="label" style="display:block;margin-bottom:16px;">Siguiente Paso</span>
+      <h2 class="display-lg cta-title">¿Listo para<br>Tu Próximo Vehículo?</h2>
+      <p class="cta-sub">Habla con un asesor hoy mismo. Sin compromisos, sin presión. Solo la información que necesitas
+        para decidir con confianza.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/18096314386?text=Hola,%20me%20interesa%20un%20veh%C3%ADculo%20en%20APEX%20Motors"
+          target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+          </svg>
+          Escribir por WhatsApp
+        </a>
+        <a href="tel:+18096314386" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Llamar Ahora
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" aria-label="Pie de página">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 17H21L18 9H6L3 17Z" fill="black" />
+              <circle cx="7.5" cy="17.5" r="2" fill="black" />
+              <circle cx="16.5" cy="17.5" r="2" fill="black" />
+            </svg></div>
+          <div>
+            <div class="logo-name">APEX</div>
+            <div class="logo-tagline">Motors</div>
+          </div>
+        </a>
+        <p>Concesionaria premium de vehículos nuevos y usados certificados. Quince años construyendo confianza en la
+          República Dominicana.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Vehículos</div>
+        <ul>
+          <li><a href="#">Nuevos 2025</a></li>
+          <li><a href="#">Usados Certificados</a></li>
+          <li><a href="#">SUVs & Crossovers</a></li>
+          <li><a href="#">Sedanes</a></li>
+          <li><a href="#">Eléctricos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Servicios</div>
+        <ul>
+          <li><a href="#">Financiamiento</a></li>
+          <li><a href="#">Garantías</a></li>
+          <li><a href="#">Taller Certificado</a></li>
+          <li><a href="#">Seguro Vehicular</a></li>
+          <li><a href="#">Trade-In</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Empresa</div>
+        <ul>
+          <li><a href="#">Sobre Nosotros</a></li>
+          <li><a href="#">Trabaja con Nosotros</a></li>
+          <li><a href="#">Blog & Noticias</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 APEX Motors. Todos los derechos reservados.</div>
+      <div class="footer-legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       WHATSAPP FLOATING BUTTON
+  ============================================================ -->
+  <a href="https://wa.me/18096314386?text=Hola,%20me%20interesa%20un%20veh%C3%ADculo%20en%20APEX%20Motors"
+    target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Contactar por WhatsApp">
+    <div class="whatsapp-pulse" aria-hidden="true"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+    <span class="whatsapp-tooltip">¡Chatea con nosotros!</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
