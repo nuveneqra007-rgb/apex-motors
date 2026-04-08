@@ -525,12 +525,15 @@
     /* ============================================
        BENTO GRID — VEHICLES
     ============================================ */
-    .vehicles { background: var(--bg); }
+    .vehicles { 
+      background: var(--bg);
+      padding-bottom: 80px;
+    }
     .bento-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: auto;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
     }
     .car-card {
       background: var(--bg-card);
@@ -539,116 +542,203 @@
       overflow: hidden;
       position: relative;
       cursor: pointer;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
     .car-card:hover {
-      border-color: var(--border-lit);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5), var(--primary-glow);
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(0,229,160,0.1);
     }
-    .car-card:nth-child(1) { grid-column: span 7; }
-    .car-card:nth-child(2) { grid-column: span 5; }
-    .car-card:nth-child(3) { grid-column: span 4; }
-    .car-card:nth-child(4) { grid-column: span 4; }
-    .car-card:nth-child(5) { grid-column: span 4; }
+    .car-card:nth-child(1) { grid-column: span 2; }
 
     .car-card-img {
-      aspect-ratio: 16/9;
+      aspect-ratio: 16/10;
       overflow: hidden;
       position: relative;
+      flex-shrink: 0;
     }
     .car-card:nth-child(1) .car-card-img { aspect-ratio: 16/8; }
     .car-card-img img {
       width: 100%; height: 100%;
       object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-      filter: brightness(0.75);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), filter 0.4s ease;
+      filter: brightness(0.8);
     }
     .car-card:hover .car-card-img img {
-      transform: scale(1.07);
-      filter: brightness(0.9);
+      transform: scale(1.05);
+      filter: brightness(1);
     }
     .car-card-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 40%, transparent 70%);
+      pointer-events: none;
     }
     .car-card-badge {
       position: absolute;
-      top: 14px; left: 14px;
+      top: 16px; left: 16px;
       background: var(--primary);
       color: #000;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 6px 14px;
       border-radius: 100px;
+      z-index: 2;
+    }
+    .car-card-favorite {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: all var(--transition-fast);
+    }
+    .car-card-favorite svg {
+      width: 18px; height: 18px;
+      stroke: #fff;
+      fill: none;
+    }
+    .car-card-favorite:hover {
+      background: var(--primary);
+    }
+    .car-card-favorite:hover svg {
+      stroke: #000;
     }
     .car-card-info {
-      padding: 20px 22px 22px;
+      padding: 24px;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .car-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
     }
     .car-card-brand {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       color: var(--primary);
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .car-card-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      padding: 4px 10px;
+      border-radius: 4px;
     }
     .car-card-name {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2vw, 1.8rem);
-      line-height: 1;
-      margin-bottom: 10px;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: var(--text);
     }
     .car-card-specs {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .spec-item {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .spec-icon { color: var(--primary); opacity: 0.8; }
-    .spec-val { font-size: 12px; color: var(--text-muted); }
+    .spec-icon { 
+      color: var(--primary); 
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+    .spec-val { 
+      font-size: 12px; 
+      color: var(--text-muted);
+      font-weight: 500;
+    }
     .car-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      margin-top: auto;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
+    }
+    .car-price-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .car-price-label { 
+      font-size: 11px; 
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     .car-price {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       line-height: 1;
+      color: var(--text);
     }
-    .car-price-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+    .car-price span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
     .car-btn {
-      width: 36px; height: 36px;
+      width: 44px; height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border-lit);
+      border: 1px solid var(--primary);
       background: var(--primary-dim);
       color: var(--primary);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: var(--transition);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .car-btn svg {
+      width: 18px; height: 18px;
     }
     .car-card:hover .car-btn {
       background: var(--primary);
       color: #000;
-      border-color: var(--primary);
+      transform: translateX(4px);
     }
-    /* Hidden specs reveal on hover */
-    .car-card-specs { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-bottom 0.4s ease; margin-bottom: 0; }
-    .car-card:hover .car-card-specs { max-height: 40px; margin-bottom: 16px; }
+    .car-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .car-card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 16px;
+      font-size: 12px;
+    }
 
     /* ============================================
        FEATURES / WHY APEX
@@ -705,20 +795,31 @@
     /* ============================================
        TESTIMONIALS
     ============================================ */
-    .testimonials { background: var(--bg); }
+    .testimonials { 
+      background: var(--bg);
+      padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 80px);
+    }
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
     }
     .testimonial-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 28px;
-      transition: border-color var(--transition);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
-    .testimonial-card:hover { border-color: var(--border-lit); }
+    .testimonial-card:hover { 
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
     .testimonial-stars {
       display: flex;
       gap: 3px;
@@ -731,14 +832,17 @@
       color: var(--text-muted);
       line-height: 1.8;
       margin-bottom: 20px;
+      flex-grow: 1;
     }
     .testimonial-author {
       display: flex;
       align-items: center;
       gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
     .author-avatar {
-      width: 40px; height: 40px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       background: var(--primary-dim);
       border: 1px solid var(--border-lit);
@@ -992,14 +1096,32 @@
       .hero-stats { justify-content: center; flex-wrap: wrap; }
       .trust-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
-      .bento-grid { grid-template-columns: repeat(6, 1fr); }
-      .car-card:nth-child(1) { grid-column: span 6; }
-      .car-card:nth-child(2) { grid-column: span 6; }
-      .car-card:nth-child(3),
-      .car-card:nth-child(4),
-      .car-card:nth-child(5) { grid-column: span 2; }
+      
+      /* Car Cards - Tablet */
+      .bento-grid { 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .car-card { grid-column: span 1; }
+      .car-card:nth-child(1) { grid-column: span 2; }
+      .car-card-img { aspect-ratio: 16/10; }
+      .car-card-info { padding: 20px; }
+      .car-card-name { font-size: 1.3rem; margin-bottom: 12px; }
+      .car-card-specs { 
+        gap: 10px; 
+        margin-bottom: 16px;
+        padding: 10px 0;
+      }
+      .spec-val { font-size: 11px; }
+      .car-price { font-size: 1.3rem; }
+      .car-btn { width: 40px; height: 40px; }
+      
       .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { 
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .testimonial-card { padding: 24px; }
     }
 
     /* ============================================
@@ -1092,22 +1214,119 @@
       .marquee-track { gap: 40px; }
       .marquee-item { font-size: 11px; }
       
-      /* Vehicles Grid */
+      /* Vehicles Grid - Mobile */
+      .vehicles { padding: 50px 16px 60px; }
       .bento-grid { 
         grid-template-columns: 1fr; 
-        gap: 24px; 
+        gap: 20px; 
+      }
+      .car-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        overflow: hidden;
       }
       .car-card:nth-child(n) { grid-column: span 1; }
-      .car-card { border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.04); background: linear-gradient(145deg, #141414 0%, #0d0d0d 100%); }
-      .car-card-img { aspect-ratio: 16/10; }
-      .car-card-info { padding: 24px; }
-      .car-card-name { font-size: 1.5rem; margin-bottom: 14px; }
-      .car-card-specs { gap: 12px; margin-bottom: 20px; max-height: none; }
-      .spec-item { background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 6px; }
-      .spec-val { color: #d0d0d0; }
-      .car-card-footer { padding-top: 16px; border-top-color: rgba(255,255,255,0.05); }
-      .car-price { font-size: 1.4rem; color: var(--primary); }
-      .car-btn { width: 44px; height: 44px; background: rgba(0,229,160,0.1); border-color: rgba(0,229,160,0.2); }
+      .car-card-img { 
+        aspect-ratio: 16/11; 
+        position: relative;
+      }
+      .car-card-img img {
+        filter: brightness(0.85);
+      }
+      .car-card:hover .car-card-img img {
+        transform: scale(1.02);
+        filter: brightness(1);
+      }
+      .car-card-badge {
+        top: 14px;
+        left: 14px;
+        font-size: 9px;
+        padding: 5px 12px;
+      }
+      .car-card-favorite {
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+      }
+      .car-card-info { 
+        padding: 20px; 
+      }
+      .car-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .car-card-brand {
+        font-size: 10px;
+      }
+      .car-card-year {
+        font-size: 10px;
+        padding: 3px 8px;
+      }
+      .car-card-name { 
+        font-size: 1.4rem; 
+        margin-bottom: 16px;
+        line-height: 1.2;
+      }
+      .car-card-specs { 
+        gap: 8px; 
+        margin-bottom: 16px;
+        padding: 12px 0;
+        max-height: none;
+      }
+      .spec-item { 
+        flex: 1 1 calc(50% - 4px);
+        background: var(--bg-surface);
+        padding: 8px 10px;
+        border-radius: 6px;
+        justify-content: center;
+      }
+      .spec-val { 
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      .spec-icon {
+        width: 14px;
+        height: 14px;
+      }
+      .car-card-footer { 
+        padding-top: 16px; 
+        border-top: 1px solid var(--border);
+        align-items: center;
+      }
+      .car-price-group {
+        flex: 1;
+      }
+      .car-price-label {
+        font-size: 10px;
+      }
+      .car-price { 
+        font-size: 1.5rem; 
+        color: var(--primary);
+      }
+      .car-btn { 
+        width: 46px; 
+        height: 46px; 
+        background: var(--primary-dim);
+        border: 1px solid var(--primary);
+      }
+      .car-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .car-card-actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .car-card-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+      }
       
       /* Features */
       .features-grid { 
@@ -1137,9 +1356,12 @@
       /* Testimonials */
       .testimonials-grid { 
         grid-template-columns: 1fr; 
-        gap: 20px; 
+        gap: 20px;
       }
-      .testimonial-card { padding: 28px; background: linear-gradient(135deg, #141414 0%, #080808 100%); }
+      .testimonial-card { 
+        padding: 24px;
+        background: var(--bg-card);
+      }
       
       /* Trust/Map */
       .trust-grid { gap: 32px; }
@@ -1272,6 +1494,254 @@
       
       .hero, section {
         scroll-margin-top: 60px;
+      }
+    }
+
+    /* ============================================
+        INVENTORY FILTERS
+     ============================================ */
+    .inventory-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      align-items: flex-end;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 140px;
+      flex: 1;
+    }
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .filter-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .filter-select option {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .filter-clear {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .filter-clear:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .filter-results {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .filter-results span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .car-card.hidden {
+      display: none;
+    }
+
+    /* ============================================
+        TESTIMONIALS - ENHANCED
+     ============================================ */
+    .author-vehicle {
+      font-size: 12px;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .author-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============================================
+        MOBILE STICKY CTA
+     ============================================ */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
+    }
+    .mobile-sticky-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--transition-fast);
+    }
+    .mobile-sticky-btn:active {
+      transform: scale(0.95);
+    }
+    .mobile-sticky-call {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .mobile-sticky-wa {
+      background: #25D366;
+      color: #fff;
+    }
+    .mobile-sticky-contact {
+      background: var(--primary);
+      color: #000;
+      min-width: 100px;
+    }
+
+    /* ============================================
+        SPECIAL OFFERS
+     ============================================ */
+    .special-offers {
+      background: var(--bg-surface);
+    }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .offer-card:hover {
+      border-color: var(--border-lit);
+    }
+    .offer-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--primary-dim) 0%, rgba(0,170,255,0.1) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .offer-badge-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .offer-countdown {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .offer-content {
+      padding: 24px 20px;
+    }
+    .offer-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .offer-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .offer-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ============================================
+        RESPONSIVE FOR NEW COMPONENTS
+     ============================================ */
+    @media (max-width: 768px) {
+      .inventory-filters {
+        flex-direction: column;
+        padding: 16px;
+      }
+      .filter-group {
+        width: 100%;
+        min-width: unset;
+      }
+      .filter-clear {
+        width: 100%;
+        justify-content: center;
+      }
+      .filter-results {
+        text-align: center;
+      }
+      .mobile-sticky-cta {
+        display: flex;
+      }
+      .offers-grid {
+        grid-template-columns: 1fr;
+      }
+      .offer-badge {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mobile-sticky-cta {
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .mobile-sticky-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .mobile-sticky-contact {
+        min-width: 80px;
       }
     }
   

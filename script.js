@@ -115,4 +115,114 @@
     );
 
     sections.forEach(s => navObserver.observe(s));
+
+    /* ── Inventory Filters ── */
+    function filterVehicles() {
+      const brand = document.getElementById('filter-brand')?.value || '';
+      const type = document.getElementById('filter-type')?.value || '';
+      const price = document.getElementById('filter-price')?.value || '';
+      const sort = document.getElementById('filter-sort')?.value || 'featured';
+      
+      const cards = document.querySelectorAll('.car-card');
+      const vehicleCount = document.getElementById('vehicle-count');
+      
+      let visibleCards = Array.from(cards).filter(card => {
+        const cardBrand = card.dataset.brand || '';
+        const cardType = card.dataset.type || '';
+        const cardPrice = parseInt(card.dataset.price) || 0;
+        
+        let matches = true;
+        
+        if (brand && cardBrand !== brand) matches = false;
+        if (type && cardType !== type) matches = false;
+        if (price && cardPrice > parseInt(price)) matches = false;
+        
+        return matches;
+      });
+      
+      cards.forEach(card => card.classList.add('hidden'));
+      
+      if (sort === 'price-asc') {
+        visibleCards.sort((a, b) => (parseInt(a.dataset.price) || 0) - (parseInt(b.dataset.price) || 0));
+      } else if (sort === 'price-desc') {
+        visibleCards.sort((a, b) => (parseInt(b.dataset.price) || 0) - (parseInt(a.dataset.price) || 0));
+      } else if (sort === 'hp-desc') {
+        visibleCards.sort((a, b) => (parseInt(b.dataset.hp) || 0) - (parseInt(a.dataset.hp) || 0));
+      }
+      
+      visibleCards.forEach(card => card.classList.remove('hidden'));
+      
+      if (vehicleCount) {
+        vehicleCount.textContent = visibleCards.length;
+      }
+      
+      visibleCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+    }
+    
+    window.filterVehicles = filterVehicles;
+    
+    function clearFilters() {
+      const selects = document.querySelectorAll('.filter-select');
+      selects.forEach(select => select.value = '');
+      filterVehicles();
+    }
+    
+    window.clearFilters = clearFilters;
+    
+    function filterByType(type) {
+      const typeSelect = document.getElementById('filter-type');
+      if (typeSelect) {
+        typeSelect.value = type;
+        filterVehicles();
+        document.getElementById('vehiculos')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    
+    window.filterByType = filterByType;
+    
+    /* ── Offer Countdown ── */
+    function updateOfferCountdowns() {
+      const offers = document.querySelectorAll('.offer-countdown[data-ends]');
+      const now = new Date();
+      
+      offers.forEach(offer => {
+        const endDate = new Date(offer.dataset.ends);
+        const diff = endDate - now;
+        
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          
+          if (days > 0) {
+            offer.textContent = `Termina en ${days} días`;
+          } else if (hours > 0) {
+            offer.textContent = `Termina en ${hours} horas`;
+          }
+        } else {
+          offer.textContent = 'Oferta terminada';
+        }
+      });
+    }
+    
+    updateOfferCountdowns();
+    setInterval(updateOfferCountdowns, 60000);
+    
+    /* ── Track Contact Clicks ── */
+    document.querySelectorAll('a[href*="wa.me"], a[href^="tel:"]').forEach(link => {
+      link.addEventListener('click', () => {
+        console.log('Lead: Contact click', { type: link.href.includes('wa.me') ? 'whatsapp' : 'phone' });
+      });
+    });
+    
+    /* ── Track Vehicle Views ── */
+    document.querySelectorAll('.car-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.car-card');
+        const brand = card?.querySelector('.car-card-brand')?.textContent || '';
+        const model = card?.querySelector('.car-card-name')?.textContent || '';
+        console.log('Lead: Vehicle view', { brand, model });
+      });
+    });
  
