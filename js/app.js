@@ -28,7 +28,8 @@ const els = {
   drawerClose: document.getElementById('drawerCloseBtn'),
   navFavBtn: document.getElementById('navFavBtn'),
   navFavCount: document.getElementById('navFavCount'),
-  heroBrandsGrid: document.getElementById('heroBrandsGrid'),
+  orbitRingOuter: document.getElementById('orbitRingOuter'),
+  orbitRingInner: document.getElementById('orbitRingInner'),
   brandSelect: document.getElementById('filterBrand'),
   fuelSelect: document.getElementById('filterFuel'),
   yearSelect: document.getElementById('filterYear'),
@@ -92,28 +93,40 @@ function initDynamicOptions() {
     });
   }
 
-  // Populate hero 6-brand glass grid
-  if (els.heroBrandsGrid) {
-    const topBrands = ['Porsche', 'Mercedes-Benz', 'BMW', 'Audi', 'Land Rover', 'Lexus'];
-    els.heroBrandsGrid.innerHTML = topBrands.map((brand) => {
-      const count = brandCounts.get(brand) || 0;
+  // Populate Dual Counter-Rotating Orbital Hero (1A)
+  if (els.orbitRingOuter && els.orbitRingInner) {
+    const outerCars = INVENTORY.slice(0, 5);
+    const innerCars = INVENTORY.slice(5, 9);
+
+    els.orbitRingOuter.innerHTML = outerCars.map((v, i) => {
+      const rad = ((i * 360) / outerCars.length) * (Math.PI / 180);
+      const x = Math.round(Math.cos(rad) * 585);
+      const y = Math.round(Math.sin(rad) * 355);
       return `
-        <button type="button" class="glass-brand-btn" data-hero-brand="${brand}">
-          <span class="gb-name">${brand}</span>
-          <span class="gb-count">${count} ${count === 1 ? 'ud' : 'uds'}</span>
-        </button>
+        <div class="orbit-slot" style="transform:translate(-50%,-50%) translate(${x}px,${y}px)">
+          <div class="orbit-counter">
+            <a href="vehiculo.html?id=${encodeURIComponent(v.id)}" class="orbit-car-card" title="${v.name} ${v.year}">
+              <img src="${v.image}" alt="${v.name}" draggable="false" />
+            </a>
+          </div>
+        </div>
       `;
     }).join('');
 
-    els.heroBrandsGrid.querySelectorAll('[data-hero-brand]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        resetFilters(false);
-        state.brand = btn.dataset.heroBrand;
-        if (els.brandSelect) els.brandSelect.value = state.brand;
-        renderCatalog();
-        document.getElementById('inventario')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
+    els.orbitRingInner.innerHTML = innerCars.map((v, i) => {
+      const rad = (((i * 360) / innerCars.length) + 45) * (Math.PI / 180);
+      const x = Math.round(Math.cos(rad) * 435);
+      const y = Math.round(Math.sin(rad) * 265);
+      return `
+        <div class="orbit-slot" style="transform:translate(-50%,-50%) translate(${x}px,${y}px)">
+          <div class="orbit-counter">
+            <a href="vehiculo.html?id=${encodeURIComponent(v.id)}" class="orbit-car-card" title="${v.name} ${v.year}">
+              <img src="${v.image}" alt="${v.name}" draggable="false" />
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   // Populate Test Drive select
